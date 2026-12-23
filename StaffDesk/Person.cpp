@@ -1,17 +1,17 @@
-#include "Partner.h"
-#include <iostream>
+#include "Person.h"
 
-Partner::Partner(std::string fullName, std::string nationalID, int hireYear, double baseSalary, int teamSize, double approvalLimit, double equityPercent, double drawingBalance)
-    : Manager(fullName, nationalID, hireYear, baseSalary, teamSize, approvalLimit),
-      EquityHolder(equityPercent, drawingBalance)
+Person::Person(std::string fullName, std::string nationalID)
+    : fullName(fullName),
+      nationalID(nationalID)
 {
 }
 
-void Partner::PrintCard() const
+std::string Person::getFullName() const
 {
-    std::cout << "Name: " << getFullName() << '\n';
-    std::cout << "Employee Code: " << getEmployeeCode() << '\n';
-    std::cout << "Team Size: " << getTeamSize() << '\n';
-    std::cout << "Equity: " << getEquityPercent() << "%\n";
-    std::cout << "Base Salary: " << getBaseSalary() << '\n';
+    return fullName;
+}
+
+std::string Person::getNationalID() const
+{
+    return nationalID;
 }

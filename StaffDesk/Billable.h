@@ -3,8 +3,8 @@
 class Billable
 {
   public:
-    double ApplyTax(double amount, double taxRate = 0.14) const
+    static double ApplyTax(double amount, double rate = 0.14)
     {
-        return amount * (1 - taxRate);
+        return amount * (1 - rate);
     }
 };

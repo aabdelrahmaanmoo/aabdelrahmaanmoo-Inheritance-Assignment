@@ -1,7 +1,8 @@
 #pragma once
 #include "Employee.h"
+#include "Billable.h"
 
-class Consultant : public Employee
+class Consultant : public Employee, public Billable
 {
   private:
     double dailyRate;
@@ -12,4 +13,6 @@ class Consultant : public Employee
 
     double getDailyRate() const;
     int getBillableDays() const;
+
+    double MonthRevenue() const;
 };

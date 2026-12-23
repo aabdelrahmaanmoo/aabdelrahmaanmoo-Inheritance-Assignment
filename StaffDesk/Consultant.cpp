@@ -16,3 +16,8 @@ int Consultant::getBillableDays() const
 {
     return billableDays;
 }
+
+double Consultant::MonthRevenue() const
+{
+    return dailyRate * billableDays;
+}

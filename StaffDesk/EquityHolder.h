@@ -23,7 +23,7 @@ class EquityHolder
         return drawingBalance;
     }
 
-    double EquityValue(double firmValuation) const
+    static double ShareValue(double firmValuation, double equityPercent)
     {
         return firmValuation * equityPercent / 100.0;
     }

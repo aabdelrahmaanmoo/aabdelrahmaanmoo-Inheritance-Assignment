@@ -3,19 +3,8 @@
 
 Partner::Partner(std::string fullName, std::string nationalID, int hireYear, double baseSalary, int teamSize, double approvalLimit, double equityPercent, double drawingBalance)
     : Manager(fullName, nationalID, hireYear, baseSalary, teamSize, approvalLimit),
-      equityPercent(equityPercent),
-      drawingBalance(drawingBalance)
+      EquityHolder(equityPercent, drawingBalance)
 {
-}
-
-double Partner::getEquityPercent() const
-{
-    return equityPercent;
-}
-
-double Partner::getDrawingBalance() const
-{
-    return drawingBalance;
 }
 
 void Partner::PrintCard() const

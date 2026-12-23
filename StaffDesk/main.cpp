@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include "Partner.h"
 #include "Consultant.h"
 #include "Accountant.h"
@@ -16,20 +17,27 @@ int main()
     Accountant accountant(
         "Sara Adel", "29912011112222", 2019, 18000, "FIN-01", true);
 
-    double monthlyNet = Payroll::GrossToNet(partner.getBaseSalary());
-    double annualNet = Payroll::Annual(monthlyNet);
+    // Payroll calculations
+    const double monthlyNet = Payroll::GrossToNet(partner.getBaseSalary());
+    const double annualNet = Payroll::Annual(monthlyNet);
 
-    double equityShare = EquityHolder::ShareValue(
+    // Equity calculations
+    const double equityShare = EquityHolder::ShareValue(
         Company::FirmValuation(),
         partner.getEquityPercent());
 
-    double grossRevenue = consultant.MonthRevenue();
-    double netRevenue = Billable::ApplyTax(grossRevenue);
+    // Billing calculations
+    const double grossRevenue = consultant.MonthRevenue();
+    const double netRevenue = Billable::ApplyTax(grossRevenue);
+
+    // Output formatting
+    std::cout << std::fixed << std::setprecision(2);
 
     // Report Header
     std::cout << "===== STAFF DESK =====\n";
     std::cout << "Company: " << Company::Name() << '\n';
-    std::cout << "Employees constructed: " << Employee::Headcount() << "\n\n";
+    std::cout << "Employees constructed: "
+              << Employee::Headcount() << "\n\n";
 
     // Partner Report
     std::cout << "PARTNER\n";
@@ -56,7 +64,8 @@ int main()
               << " | " << (accountant.isCertified() ? "certified" : "not certified")
               << '\n';
 
-    std::cout << "Base salary: " << accountant.getBaseSalary() << " EGP\n";
+    std::cout << "Base salary: "
+              << accountant.getBaseSalary() << " EGP\n";
 
     return 0;
 }
